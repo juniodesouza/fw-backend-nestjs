@@ -3,7 +3,7 @@ import { Entity } from '../entities/entity'
 export type FindAllOptions = {
   page: number
   size: number
-  sort: string
+  sort: string | string[]
   order: 'asc' | 'desc'
   filters: Record<string, any>
   search: string

@@ -66,7 +66,7 @@ export abstract class PrismaRepository<T extends Entity<any>>
    * This is used to specify which related entities should be included in the query results.
    * @returns An object where keys are relation names and values are true, indicating inclusion.
    */
-  private buildInclude(): Record<string, boolean> {
+  protected buildInclude(): Record<string, any> {
     if (!this.relations || Object.keys(this.relations).length === 0) {
       return {}
     }
@@ -261,9 +261,9 @@ export abstract class PrismaRepository<T extends Entity<any>>
       const [data, total] = await Promise.all([
         model.findMany({
           where,
-          orderBy: {
-            [params.sort]: params.order,
-          },
+          orderBy: Array.isArray(params.sort)
+            ? params.sort.map(sort => ({ [sort]: params.order }))
+            : { [params.sort]: params.order },
           skip: (params.page - 1) * params.size,
           take: params.size,
           include: this.buildInclude(),

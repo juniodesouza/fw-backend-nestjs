@@ -28,7 +28,7 @@ export class ListAllDto {
   @IsOptional()
   @ApiPropertyOptional()
   @IsString()
-  sort?: string
+  sort?: string | string[]
 
   @IsOptional()
   @ApiPropertyOptional()
