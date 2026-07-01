@@ -258,12 +258,18 @@ export abstract class PrismaRepository<T extends Entity<any>>
 
       const model = this.getModel(params.replica ?? false)
 
+      const sortParams = []
+
+      if (params.sort) {
+        const fields = Array.isArray(params.sort) ? params.sort : [params.sort]
+        for (const field of fields) sortParams.push({ [field]: params.order })
+      }
+
+      sortParams.push({ id: 'desc' })
       const [data, total] = await Promise.all([
         model.findMany({
           where,
-          orderBy: Array.isArray(params.sort)
-            ? params.sort.map(sort => ({ [sort]: params.order }))
-            : { [params.sort]: params.order },
+          orderBy: sortParams,
           skip: (params.page - 1) * params.size,
           take: params.size,
           include: this.buildInclude(),
