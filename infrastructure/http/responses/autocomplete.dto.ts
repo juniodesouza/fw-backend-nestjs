@@ -3,8 +3,8 @@ import { Expose } from 'class-transformer'
 
 export class AutocompleteResponseDto {
   @Expose()
-  @ApiProperty()
-  id: number
+  @ApiProperty({ oneOf: [{ type: 'number' }, { type: 'string' }] })
+  id: number | string
 
   @Expose()
   @ApiProperty()
