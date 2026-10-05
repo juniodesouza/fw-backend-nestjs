@@ -63,6 +63,36 @@ describe('TestPrismaRepository unit tests', () => {
     await expect(sut.findById(1)).rejects.toThrow(Error)
   })
 
+  it('should keep filter AND together with the search condition', async () => {
+    mockTestDelegate.findMany.mockResolvedValueOnce([])
+    mockTestDelegate.count.mockResolvedValueOnce(0)
+
+    await sut.findAll({
+      page: 1,
+      size: 15,
+      sort: 'id',
+      order: 'desc',
+      filters: {
+        AND: [{ name: { contains: 'Paulista', mode: 'insensitive' } }],
+      },
+      search: 'acme',
+      searchFields: ['name'],
+    })
+
+    expect(mockTestDelegate.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: {
+          AND: [
+            {
+              OR: [{ name: { contains: 'acme', mode: 'insensitive' } }],
+            },
+            { name: { contains: 'Paulista', mode: 'insensitive' } },
+          ],
+        },
+      }),
+    )
+  })
+
   it('should call handlePrismaError when findAll fails', async () => {
     await expect(
       sut.findAll({

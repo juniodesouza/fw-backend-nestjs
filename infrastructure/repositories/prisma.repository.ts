@@ -112,8 +112,14 @@ export abstract class PrismaRepository<T extends Entity<any>>
     }
 
     const normalized: Record<string, any> = {}
+    const logicalOperators = new Set(['AND', 'OR', 'NOT'])
 
     for (const [key, value] of Object.entries(rawFilters)) {
+      if (logicalOperators.has(key)) {
+        normalized[key] = value
+        continue
+      }
+
       if (Array.isArray(value)) {
         normalized[key] = { in: value }
         continue
@@ -251,9 +257,22 @@ export abstract class PrismaRepository<T extends Entity<any>>
     filters: Partial<T['props']> & Record<string, unknown> = {},
   ): Promise<FindAllResult<T>> {
     try {
+      const normalizedFilters = this.normalizeFilters({
+        ...params.filters,
+        ...filters,
+      })
+      const { AND: filtersAnd, ...restFilters } = normalizedFilters
+      const andConditions = Array.isArray(filtersAnd)
+        ? filtersAnd
+        : filtersAnd
+          ? [filtersAnd]
+          : []
       const where = {
-        ...this.normalizeFilters({ ...params.filters, ...filters }),
-        AND: [this.buildSearchWhere(params.searchFields, params.search)],
+        ...restFilters,
+        AND: [
+          this.buildSearchWhere(params.searchFields, params.search),
+          ...andConditions,
+        ],
       }
 
       const model = this.getModel(params.replica ?? false)
