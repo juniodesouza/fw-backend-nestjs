@@ -1,7 +1,8 @@
 import { UseCase } from './use-case'
 import { Entity } from '../../domain/entities/entity'
 import { Repository } from '../../domain/repositories/repository'
-import { NotFoundException } from '@nestjs/common'
+import { Inject, NotFoundException } from '@nestjs/common'
+import { EventEmitter2 } from '@nestjs/event-emitter'
 
 /**
  * Generic use case for updating an entity by its ID.
@@ -13,6 +14,9 @@ export abstract class UpdateUseCase<
   TRepository extends Repository<T>,
 > implements UseCase<{ id: number; data: Partial<T['props']> }, T>
 {
+  @Inject(EventEmitter2)
+  private readonly eventEmitter: EventEmitter2
+
   /**
    * @param repository The repository used to access and update the entity.
    */
@@ -38,12 +42,19 @@ export abstract class UpdateUseCase<
       throw new NotFoundException()
     }
 
+    const oldEntity = structuredClone(entity)
+
     entity.props = {
       ...entity.props,
       ...input.data,
     }
 
     const updated = await this.repository.update(entity)
+
+    this.eventEmitter.emit('entity.updated', {
+      entity,
+      oldEntity,
+    })
 
     const entityFound = await this.repository.findById(updated.props.id)
 

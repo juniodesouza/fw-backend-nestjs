@@ -1,6 +1,8 @@
 import { UseCase } from './use-case'
 import { Entity } from '../../domain/entities/entity'
 import { Repository } from '../../domain/repositories/repository'
+import { EventEmitter2 } from '@nestjs/event-emitter'
+import { Inject } from '@nestjs/common'
 
 /**
  * Generic use case for creating domain entities.
@@ -12,6 +14,9 @@ export abstract class CreateUseCase<
   TRepository extends Repository<T>,
 > implements UseCase<T['props'], T>
 {
+  @Inject(EventEmitter2)
+  private readonly eventEmitter: EventEmitter2
+
   /**
    * @param repository The repository used to persist the entity.
    */
@@ -28,7 +33,12 @@ export abstract class CreateUseCase<
 
     const created = await this.repository.create(entity)
 
+    this.eventEmitter.emit('entity.created', {
+      entity: created,
+    })
+
     const entityFound = await this.repository.findById(created.props.id)
+
     return entityFound
   }
 }

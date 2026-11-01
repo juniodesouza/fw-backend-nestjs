@@ -21,7 +21,7 @@ describe('DeleteUseCase unit tests', () => {
 
   beforeEach(async () => {
     const mockRepository = {
-      count: jest.fn(),
+      findById: jest.fn(),
       delete: jest.fn(),
     }
 
@@ -46,21 +46,21 @@ describe('DeleteUseCase unit tests', () => {
   it('should delete a test successfully', async () => {
     const entity = new TestEntity(TestDataBuilder())
 
-    repository.count.mockResolvedValue(1)
+    repository.findById.mockResolvedValue(entity)
     repository.delete.mockResolvedValue()
 
-    const result = await sut.execute(1)
+    await sut.execute(1)
 
-    expect(repository.count).toHaveBeenCalledWith({ id: 1 })
+    expect(repository.findById).toHaveBeenCalledWith(1, {})
     expect(repository.delete).toHaveBeenCalledWith(1)
   })
 
   it('should throw NotFoundException if test does not exist', async () => {
-    repository.count.mockResolvedValue(0)
+    repository.findById.mockResolvedValue(null)
 
     await expect(sut.execute(1)).rejects.toThrow(NotFoundException)
 
-    expect(repository.count).toHaveBeenCalledWith({ id: 1 })
+    expect(repository.findById).toHaveBeenCalledWith(1, {})
     expect(repository.delete).not.toHaveBeenCalled()
   })
 })

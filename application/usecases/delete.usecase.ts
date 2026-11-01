@@ -1,7 +1,8 @@
 import { UseCase } from './use-case'
 import { Entity } from '../../domain/entities/entity'
 import { Repository } from '../../domain/repositories/repository'
-import { NotFoundException } from '@nestjs/common'
+import { Inject, NotFoundException } from '@nestjs/common'
+import { EventEmitter2 } from '@nestjs/event-emitter'
 
 /**
  * Generic use case for deleting an entity by its ID.
@@ -13,6 +14,9 @@ export abstract class DeleteUseCase<
   TRepository extends Repository<T>,
 > implements UseCase<number, void>
 {
+  @Inject(EventEmitter2)
+  private readonly eventEmitter: EventEmitter2
+
   /**
    * @param repository The repository used to deleting the entity.
    */
@@ -27,15 +31,16 @@ export abstract class DeleteUseCase<
    * @throws NotFoundException If the entity with the given ID is not found.
    */
   async execute(id: number, filters: Partial<T['props']> = {}): Promise<void> {
-    const total = await this.repository.count({
-      id: id,
-      ...filters,
-    })
+    const entity = await this.repository.findById(id, filters)
 
-    if (total === 0) {
+    if (!entity) {
       throw new NotFoundException()
     }
 
-    return this.repository.delete(id)
+    await this.repository.delete(id)
+
+    this.eventEmitter.emit('entity.deleted', {
+      entity: entity,
+    })
   }
 }
