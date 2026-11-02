@@ -33,11 +33,11 @@ export abstract class CreateUseCase<
 
     const created = await this.repository.create(entity)
 
-    this.eventEmitter.emit('entity.created', {
-      entity: created,
-    })
-
     const entityFound = await this.repository.findById(created.props.id)
+
+    this.eventEmitter.emit('entity.created', {
+      entity: entityFound,
+    })
 
     return entityFound
   }

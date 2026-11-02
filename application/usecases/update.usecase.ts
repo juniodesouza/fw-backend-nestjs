@@ -51,12 +51,12 @@ export abstract class UpdateUseCase<
 
     const updated = await this.repository.update(entity)
 
+    const entityFound = await this.repository.findById(updated.props.id)
+
     this.eventEmitter.emit('entity.updated', {
-      entity,
+      entity: entityFound,
       oldEntity,
     })
-
-    const entityFound = await this.repository.findById(updated.props.id)
 
     return entityFound
   }
