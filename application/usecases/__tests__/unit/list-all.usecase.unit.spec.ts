@@ -6,10 +6,7 @@ import { Injectable } from '@nestjs/common'
 import { TestDataBuilder } from '../../../../domain/entities/__tests__/helpers/test-data-builder'
 
 @Injectable()
-export class ListAllTestUseCase extends ListAllUseCase<
-  TestEntity,
-  TestRepository
-> {
+export class ListAllTestUseCase extends ListAllUseCase<TestEntity, TestRepository> {
   constructor(repository: TestRepository) {
     super(repository)
   }

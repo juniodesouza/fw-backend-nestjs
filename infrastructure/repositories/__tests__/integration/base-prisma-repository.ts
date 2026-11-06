@@ -150,9 +150,7 @@ export function runBaseRepositoryTests<T extends Entity<any>>({
 
     expect(updatedEntity).toBeInstanceOf(sut['entityType'])
     expect(updatedEntity.props.id).toEqual(createdTest.props.id)
-    expect(updatedEntity.props.updatedAt).not.toEqual(
-      createdTest.props.updatedAt,
-    )
+    expect(updatedEntity.props.updatedAt).not.toEqual(createdTest.props.updatedAt)
 
     expect(updatedEntity.props.updatedAt.getTime()).toBeGreaterThan(
       createdTest.props.createdAt.getTime(),

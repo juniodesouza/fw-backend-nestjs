@@ -16,10 +16,8 @@ export type ListAllUseCaseOutput<T extends Entity<any>> = {
  *
  *  @template T The domain entity to be updated (extends Entity).
  */
-export abstract class ListAllUseCase<
-  T extends Entity<any>,
-  TRepository extends Repository<T>,
-> implements UseCase<ListAllDto, ListAllUseCaseOutput<T>>
+export abstract class ListAllUseCase<T extends Entity<any>, TRepository extends Repository<T>>
+  implements UseCase<ListAllDto, ListAllUseCaseOutput<T>>
 {
   /**
    * @param _repository The repository used to access the entity.

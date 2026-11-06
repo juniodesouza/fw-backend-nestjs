@@ -1,8 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing'
-import {
-  PrismaService,
-  ReplicaPrismaService,
-} from '../../../database/prisma/prisma.service'
+import { PrismaService, ReplicaPrismaService } from '../../../database/prisma/prisma.service'
 import { TestPrismaRepository } from '../../test-prisma.repository'
 import { TestEntity } from '../../../../domain/entities/test.entity'
 import { TestDataBuilder } from '../../../../domain/entities/__tests__/helpers/test-data-builder'

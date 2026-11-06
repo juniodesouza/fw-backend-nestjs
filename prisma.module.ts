@@ -14,8 +14,7 @@ import { ConfigService } from '@nestjs/config'
       useFactory: (configService: ConfigService) => {
         const logger = new Logger('Database Primary')
 
-        const databaseLogs =
-          configService.get<string>('DATABASE_LOGS') === 'TRUE'
+        const databaseLogs = configService.get<string>('DATABASE_LOGS') === 'TRUE'
 
         const primaryClient = new PrismaService({
           log: databaseLogs
@@ -38,8 +37,7 @@ import { ConfigService } from '@nestjs/config'
       useFactory: (configService: ConfigService) => {
         const logger = new Logger('Database Replica')
 
-        const databaseLogs =
-          configService.get<string>('DATABASE_LOGS') === 'TRUE'
+        const databaseLogs = configService.get<string>('DATABASE_LOGS') === 'TRUE'
 
         const replicaClient = new PrismaClient({
           datasourceUrl: configService.get<string>('DATABASE_URL_REPLICA'),

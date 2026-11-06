@@ -6,10 +6,7 @@ import { TestRepository } from '../../../../domain/repositories/test.repository'
 import { TestDataBuilder } from '../../../../domain/entities/__tests__/helpers/test-data-builder'
 
 @Injectable()
-export class FindTestByIdUseCase extends FindByIdUseCase<
-  TestEntity,
-  TestRepository
-> {
+export class FindTestByIdUseCase extends FindByIdUseCase<TestEntity, TestRepository> {
   constructor(repository: TestRepository) {
     super(repository)
   }

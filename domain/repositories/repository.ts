@@ -16,12 +16,9 @@ export type FindAllResult<T extends Entity<any>> = {
   total: number
 }
 
-export type OrderBy =
-  | Record<string, 'asc' | 'desc'>
-  | Record<string, 'asc' | 'desc'>[]
+export type OrderBy = Record<string, 'asc' | 'desc'> | Record<string, 'asc' | 'desc'>[]
 
-type Filters<T extends Entity<any>> = Partial<T['props']> &
-  Record<string, unknown>
+type Filters<T extends Entity<any>> = Partial<T['props']> & Record<string, unknown>
 
 export type FindForAutocompleteOptions<T extends Entity<any>> = {
   searchFields?: string[]
@@ -40,24 +37,15 @@ export abstract class Repository<T extends Entity<any>> {
     options?: { replica?: boolean },
   ): Promise<T | null>
 
-  abstract findAll(
-    options: FindAllOptions,
-    filters?: Filters<T>,
-  ): Promise<FindAllResult<T>>
+  abstract findAll(options: FindAllOptions, filters?: Filters<T>): Promise<FindAllResult<T>>
 
   abstract update(entity: T): Promise<T>
 
   abstract delete(id: number): Promise<void>
 
-  abstract count(
-    filters?: Filters<T>,
-    options?: { replica?: boolean },
-  ): Promise<number>
+  abstract count(filters?: Filters<T>, options?: { replica?: boolean }): Promise<number>
 
-  abstract findForAutocomplete(
-    query: string,
-    options?: FindForAutocompleteOptions<T>,
-  ): Promise<T[]>
+  abstract findForAutocomplete(query: string, options?: FindForAutocompleteOptions<T>): Promise<T[]>
 
   abstract findInIds(
     ids: number[],

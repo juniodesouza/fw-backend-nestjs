@@ -25,10 +25,7 @@ export class Presenter {
    * @param entities - The list of entities to be transformed.
    * @returns An array of transformed DTO instances.
    */
-  static toResponseList<T>(
-    dto: ClassConstructor<T>,
-    entities: Entity<any>[],
-  ): T[] {
+  static toResponseList<T>(dto: ClassConstructor<T>, entities: Entity<any>[]): T[] {
     return entities.map(entity => Presenter.toResponse(dto, entity))
   }
 }

@@ -6,10 +6,7 @@ import { UpdateUseCase } from '../../update.usecase'
 import { TestRepository } from '../../../../domain/repositories/test.repository'
 
 @Injectable()
-export class UpdateTestUseCase extends UpdateUseCase<
-  TestEntity,
-  TestRepository
-> {
+export class UpdateTestUseCase extends UpdateUseCase<TestEntity, TestRepository> {
   constructor(repository: TestRepository) {
     super(repository)
   }
@@ -68,9 +65,7 @@ describe('UpdateUseCase unit tests', () => {
 
     repository.findById.mockResolvedValue(null)
 
-    await expect(sut.execute({ id: 1, data: updatedData })).rejects.toThrow(
-      NotFoundException,
-    )
+    await expect(sut.execute({ id: 1, data: updatedData })).rejects.toThrow(NotFoundException)
 
     expect(repository.findById).toHaveBeenCalled()
     expect(repository.update).not.toHaveBeenCalled()

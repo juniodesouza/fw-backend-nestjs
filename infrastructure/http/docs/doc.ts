@@ -181,9 +181,9 @@ export function DeleteDoc() {
  * @param ResponseDto - Response DTO class
  * @returns
  */
-export function AutocompleteDoc<
-  T extends AutocompleteResponseDto = AutocompleteResponseDto,
->(ResponseDto?: new () => T) {
+export function AutocompleteDoc<T extends AutocompleteResponseDto = AutocompleteResponseDto>(
+  ResponseDto?: new () => T,
+) {
   const Dto = ResponseDto ?? (AutocompleteResponseDto as new () => T)
   return applyDecorators(
     ApiBearerAuth(),

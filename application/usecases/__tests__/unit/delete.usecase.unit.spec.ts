@@ -6,10 +6,7 @@ import { TestEntity } from '../../../../domain/entities/test.entity'
 import { TestDataBuilder } from '../../../../domain/entities/__tests__/helpers/test-data-builder'
 
 @Injectable()
-export class DeleteTestUseCase extends DeleteUseCase<
-  TestEntity,
-  TestRepository
-> {
+export class DeleteTestUseCase extends DeleteUseCase<TestEntity, TestRepository> {
   constructor(repository: TestRepository) {
     super(repository)
   }

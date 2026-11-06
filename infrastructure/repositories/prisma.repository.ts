@@ -28,25 +28,17 @@ type PrismaModelDelegate = {
  *
  * @template T The type of Entity managed by this repository.
  */
-export abstract class PrismaRepository<T extends Entity<any>>
-  implements Repository<T>
-{
+export abstract class PrismaRepository<T extends Entity<any>> implements Repository<T> {
   /**
    * @param entityType The class type of the entity, used to instantiate domain objects from raw data.
    * @param model The Prisma model delegate (e.g., prisma.user, prisma.company) that provides access to the database operations.
    * @param relations An array of relation names to include in the Prisma queries.
    */
   constructor(
-    private entityType: new (
-      props: T['props'],
-      relations?: Record<string, Entity<any>>,
-    ) => T,
+    private entityType: new (props: T['props'], relations?: Record<string, Entity<any>>) => T,
     private readonly model: PrismaModelDelegate,
     private readonly replicaModel: PrismaModelDelegate,
-    private readonly relations: Record<
-      keyof T['relations'],
-      new (props: any) => Entity<any>
-    >,
+    private readonly relations: Record<keyof T['relations'], new (props: any) => Entity<any>>,
   ) {}
 
   /**
@@ -54,10 +46,7 @@ export abstract class PrismaRepository<T extends Entity<any>>
    * This is used to create new instances of the entity from database responses.
    * @returns The constructor function for the entity type.
    */
-  public getEntityType(): new (
-    props: T['props'],
-    relations?: Record<string, Entity<any>>,
-  ) => T {
+  public getEntityType(): new (props: T['props'], relations?: Record<string, Entity<any>>) => T {
     return this.entityType
   }
 
@@ -104,9 +93,7 @@ export abstract class PrismaRepository<T extends Entity<any>>
    * Normalizes filter values to Prisma where-compatible structures.
    * If a filter value is an array, it will be converted to a in array.
    */
-  private normalizeFilters(
-    rawFilters: Record<string, any>,
-  ): Record<string, any> {
+  private normalizeFilters(rawFilters: Record<string, any>): Record<string, any> {
     if (!rawFilters || Object.keys(rawFilters).length === 0) {
       return {}
     }
@@ -125,11 +112,7 @@ export abstract class PrismaRepository<T extends Entity<any>>
         continue
       }
 
-      if (
-        typeof value === 'string' &&
-        value.startsWith('%') &&
-        value.endsWith('%')
-      ) {
+      if (typeof value === 'string' && value.startsWith('%') && value.endsWith('%')) {
         normalized[key] = {
           contains: value.replace(/^%|%$/g, ''),
           mode: 'insensitive',
@@ -262,17 +245,10 @@ export abstract class PrismaRepository<T extends Entity<any>>
         ...filters,
       })
       const { AND: filtersAnd, ...restFilters } = normalizedFilters
-      const andConditions = Array.isArray(filtersAnd)
-        ? filtersAnd
-        : filtersAnd
-          ? [filtersAnd]
-          : []
+      const andConditions = Array.isArray(filtersAnd) ? filtersAnd : filtersAnd ? [filtersAnd] : []
       const where = {
         ...restFilters,
-        AND: [
-          this.buildSearchWhere(params.searchFields, params.search),
-          ...andConditions,
-        ],
+        AND: [this.buildSearchWhere(params.searchFields, params.search), ...andConditions],
       }
 
       const model = this.getModel(params.replica ?? false)
@@ -359,9 +335,7 @@ export abstract class PrismaRepository<T extends Entity<any>>
         },
       })
 
-      return items.map(
-        item => new this.entityType({ ...this.sanitizeBigInts(item) }),
-      )
+      return items.map(item => new this.entityType({ ...this.sanitizeBigInts(item) }))
     } catch (error) {
       handlePrismaError(error)
     }
@@ -419,10 +393,7 @@ export abstract class PrismaRepository<T extends Entity<any>>
    * @param filters Filters to apply when counting entities.
    * @returns
    */
-  async count(
-    filters: Partial<T['props']>,
-    options?: { replica?: boolean },
-  ): Promise<number> {
+  async count(filters: Partial<T['props']>, options?: { replica?: boolean }): Promise<number> {
     try {
       const model = this.getModel(options?.replica ?? false)
 
