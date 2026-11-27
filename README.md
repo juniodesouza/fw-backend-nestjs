@@ -2,8 +2,6 @@
 
 Camada técnica reutilizada pelas features do backend. Contém blocos genéricos (entidade base, repositório, casos de uso CRUD, Prisma, presenters, helpers de Swagger). Não contém regra de negócio.
 
-> `src/fw` é um **submódulo git** (`fw-backend-nestjs`, ver `.gitmodules` na raiz). Alterações aqui são commitadas no repositório do submódulo, não no `mtracker-backend`.
-
 ## Estrutura
 
 ```
