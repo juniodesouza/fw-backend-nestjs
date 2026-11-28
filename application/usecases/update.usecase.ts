@@ -9,9 +9,10 @@ import { EventEmitter2 } from '@nestjs/event-emitter'
  *
  * @template T The domain entity to be updated (extends Entity).
  */
-export abstract class UpdateUseCase<T extends Entity<any>, TRepository extends Repository<T>>
-  implements UseCase<{ id: number; data: Partial<T['props']> }, T>
-{
+export abstract class UpdateUseCase<
+  T extends Entity<any>,
+  TRepository extends Repository<T>,
+> implements UseCase<{ id: number; data: Partial<T['props']> }, T> {
   @Inject(EventEmitter2)
   private readonly eventEmitter: EventEmitter2
 

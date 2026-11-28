@@ -9,9 +9,10 @@ import { Inject } from '@nestjs/common'
  *
  * @template T The domain entity to be created (extends Entity).
  */
-export abstract class CreateUseCase<T extends Entity<any>, TRepository extends Repository<T>>
-  implements UseCase<T['props'], T>
-{
+export abstract class CreateUseCase<
+  T extends Entity<any>,
+  TRepository extends Repository<T>,
+> implements UseCase<T['props'], T> {
   @Inject(EventEmitter2)
   private readonly eventEmitter: EventEmitter2
 

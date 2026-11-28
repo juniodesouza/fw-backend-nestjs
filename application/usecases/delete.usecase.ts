@@ -9,9 +9,10 @@ import { EventEmitter2 } from '@nestjs/event-emitter'
  *
  * @template T The domain entity to be deleted (extends Entity).
  */
-export abstract class DeleteUseCase<T extends Entity<any>, TRepository extends Repository<T>>
-  implements UseCase<number, void>
-{
+export abstract class DeleteUseCase<
+  T extends Entity<any>,
+  TRepository extends Repository<T>,
+> implements UseCase<number, void> {
   @Inject(EventEmitter2)
   private readonly eventEmitter: EventEmitter2
 

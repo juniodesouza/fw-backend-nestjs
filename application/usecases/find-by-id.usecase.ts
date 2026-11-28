@@ -8,9 +8,10 @@ import { NotFoundException } from '@nestjs/common'
  *
  * @template T The domain entity to be found (extends Entity).
  */
-export abstract class FindByIdUseCase<T extends Entity<any>, TRepository extends Repository<T>>
-  implements UseCase<number, T>
-{
+export abstract class FindByIdUseCase<
+  T extends Entity<any>,
+  TRepository extends Repository<T>,
+> implements UseCase<number, T> {
   /**
    * @param _repository The repository used to access the entity.
    */
