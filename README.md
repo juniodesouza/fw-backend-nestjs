@@ -4,7 +4,7 @@ Camada técnica reutilizada pelas features do backend. Contém blocos genéricos
 
 ## Fluxo de alteração
 
-`fw` é um submódulo git (`src/fw` → `fw-backend-nestjs`). Toda alteração no fw segue estes passos:
+`fw` é um submódulo git (`src/fw` → `nestjs-framework-core`). Toda alteração no fw segue estes passos:
 
 1. Atualizar o fw para a versão mais recente, a partir da raiz do backend:
 
