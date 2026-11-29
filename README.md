@@ -2,26 +2,6 @@
 
 Camada técnica reutilizada pelas features do backend. Contém blocos genéricos (entidade base, repositório, casos de uso CRUD, Prisma, presenters, helpers de Swagger). Não contém regra de negócio.
 
-## Fluxo de alteração
-
-`fw` é um submódulo git (`src/fw` → `nestjs-framework-core`). Toda alteração no fw segue estes passos:
-
-1. Atualizar o fw para a versão mais recente, a partir da raiz do backend:
-
-```bash
-npm run fw:update
-```
-
-2. Realizar as modificações em `src/fw`.
-
-3. Commitar dentro do submódulo (`src/fw`), não no repositório do backend.
-
-4. Enviar o commit para a branch `main` do submódulo:
-
-```bash
-git push origin HEAD:main
-```
-
 ## Estrutura
 
 ```
